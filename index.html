@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Pemuka Analisis Peperiksaan</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            color: #2c3e50;
+        }
+        
+        /* Navbar Customization */
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand, .nav-link {
+            color: #ffffff !important;
+        }
+
+        /* Card Styling for Premium Look */
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #edf2f9;
+            border-top-left-radius: 16px !important;
+            border-top-right-radius: 16px !important;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+        }
+
+        /* KPI Icon Containers */
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+        }
+        
+        .bg-indigo-light { background-color: #e0e7ff; color: #4338ca; }
+        .bg-emerald-light { background-color: #d1fae5; color: #059669; }
+        .bg-amber-light { background-color: #fef3c7; color: #d97706; }
+        .bg-rose-light { background-color: #ffe4e6; color: #e11d48; }
+
+        /* Scrollable Lists */
+        .scrollable-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .list-group-item {
+            border-left: none;
+            border-right: none;
+            border-radius: 0 !important;
+            padding: 1rem 1.25rem;
+        }
+        
+        .badge-custom {
+            font-size: 0.8rem;
+            padding: 0.4em 0.8em;
+            border-radius: 6px;
+        }
+        
+        /* Custom Tabs/Pills for Intervensi */
+        .intervensi-pills {
+            background-color: #f1f5f9;
+            border-radius: 10px;
+            padding: 0.5rem;
+        }
+        .intervensi-pills .nav-link {
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .intervensi-pills .nav-link.active-gagal {
+            color: #e11d48; /* Warna merah terang untuk butang tidak aktif */
+        }
+        .intervensi-pills .nav-link.active-gagal:hover {
+            background-color: #ffe4e6;
+        }
+        .intervensi-pills .nav-link.active-gagal.active {
+            background-color: #e11d48;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+        }
+        .intervensi-pills .nav-link.active-nearmiss {
+            color: #ea580c; /* Warna oren terang untuk butang tidak aktif */
+        }
+        .intervensi-pills .nav-link.active-nearmiss:hover {
+            background-color: #ffedd5;
+        }
+        .intervensi-pills .nav-link.active-nearmiss.active {
+            background-color: #ea580c;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+        .badge-orange {
+            background-color: #ea580c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="fa-solid fa-chart-pie me-2"></i>
+                Papan Pemuka Analisis Peperiksaan
+            </a>
+            <div class="d-none d-lg-block text-white opacity-75 small">
+                SMK Agama Baling
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-4 py-5">
+        
+        <!-- Row 1: KPI Summary Cards -->
+        <div class="row g-4 mb-4">
+            <!-- Jumlah Calon -->
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Jumlah Calon</p>
+                            <h2 class="mb-0 fw-bold">128 <span class="fs-6 fw-normal text-muted">orang</span></h2>
+                        </div>
+                        <div class="icon-box bg-indigo-light">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anggaran GPS -->
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Anggaran GPS</p>
+                            <h2 class="mb-0 fw-bold text-primary">2.99</h2>
+                        </div>
+                        <div class="icon-box bg-amber-light">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Straight A -->
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Semua A (Straight A)</p>
+                            <h2 class="mb-0 fw-bold text-success">3 <span class="fs-6 fw-normal text-muted">calon</span></h2>
+                        </div>
+                        <div class="icon-box bg-emerald-light">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gagal (Ada G) -->
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 fs-6">Sekurang-kurangnya 1 G</p>
+                            <h2 class="mb-0 fw-bold text-danger">20 <span class="fs-6 fw-normal text-muted">calon</span></h2>
+                        </div>
+                        <div class="icon-box bg-rose-light">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 2: Charts and Tables -->
+        <div class="row g-4 mb-4">
+            <!-- Chart Section -->
+            <div class="col-12 col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <span><i class="fa-solid fa-chart-bar text-primary me-2"></i> Taburan Bilangan Gred A</span>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="aDistributionChart" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header-custom">
+                        <i class="fa-solid fa-table-list text-primary me-2"></i> Perincian Gred A
+                    </div>
+                    <div class="card-body p-0 scrollable-list">
+                        <table class="table table-hover table-borderless mb-0 text-center">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>Kategori</th>
+                                    <th>Bil. Calon</th>
+                                    <th>Peratusan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="aDistributionTableBody">
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3: Near Miss and Interventions -->
+        <div class="row g-4">
+            <!-- Near Miss Cemerlang -->
+            <div class="col-12 col-lg-6">
+                <div class="card h-100 border-start border-success border-4">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="fa-solid fa-bullseye text-success me-2"></i> 
+                            Near Miss Cemerlang (Terkandas 1 Subjek)
+                        </span>
+                        <span class="badge bg-success rounded-pill">5 Calon</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush scrollable-list" id="nearMissCemerlangList">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Near Miss Gagal / Ada Gred G -->
+            <div class="col-12 col-lg-6">
+                <div class="card h-100 border-start border-danger border-4">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="fa-solid fa-clipboard-user text-danger me-2"></i> 
+                            Fokus Intervensi (Gred E & G)
+                        </span>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Nested Tabs for E and G -->
+                        <ul class="nav nav-pills nav-fill intervensi-pills mx-3 mt-3 mb-2" id="intervensiTabs" role="tablist">
+                            <li class="nav-item me-2" role="presentation">
+                                <button class="nav-link active-gagal active w-100" id="gagal-tab" data-bs-toggle="tab" data-bs-target="#gagal" type="button" role="tab" aria-selected="true">
+                                    <i class="fa-solid fa-xmark-circle me-1"></i> Calon Gred G (20)
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active-nearmiss w-100" id="nearmissgagal-tab" data-bs-toggle="tab" data-bs-target="#nearmissgagal" type="button" role="tab" aria-selected="false">
+                                    <i class="fa-solid fa-triangle-exclamation me-1"></i> Near Miss Gagal (28)
+                                </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="intervensiTabsContent">
+                            <!-- Gred G Tab -->
+                            <div class="tab-pane fade show active" id="gagal" role="tabpanel" aria-labelledby="gagal-tab">
+                                <ul class="list-group list-group-flush scrollable-list" id="gredGList">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                            <!-- Near Miss Gagal Tab -->
+                            <div class="tab-pane fade" id="nearmissgagal" role="tabpanel" aria-labelledby="nearmissgagal-tab">
+                                <ul class="list-group list-group-flush scrollable-list" id="nearMissGagalList">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap & Chart.js Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Data Struktur untuk Simulasi (Sedia untuk integrasi Firebase di masa hadapan)
+        const totalCalon = 128;
+
+        const dataTaburanA = [
+            { label: '11A', count: 3 }, { label: '10A', count: 5 }, { label: '9A', count: 7 },
+            { label: '8A', count: 22 }, { label: '7A', count: 15 }, { label: '6A', count: 18 },
+            { label: '5A', count: 12 }, { label: '4A', count: 11 }, { label: '3A', count: 15 },
+            { label: '2A', count: 11 }, { label: '1A', count: 6 }, { label: '0A', count: 3 }
+        ];
+
+        const nearMissCemerlangData = [
+            { id: 1, result: "5[A+] 5[A] <span class='badge bg-danger'>1[C]</span>", note: "Terkandas 1 subjek C" },
+            { id: 2, result: "4[A+] 6[A] <span class='badge bg-danger'>1[B+]</span>", note: "Terkandas 1 subjek B+" },
+            { id: 3, result: "3[A+] 6[A] 1[A-] <span class='badge bg-danger'>1[C]</span>", note: "Terkandas 1 subjek C" },
+            { id: 4, result: "2[A+] 7[A] 1[A-] <span class='badge bg-danger'>1[B+]</span>", note: "Terkandas 1 subjek B+" },
+            { id: 5, result: "1[A+] 7[A] 2[A-] <span class='badge bg-danger'>1[B]</span>", note: "Terkandas 1 subjek B" }
+        ];
+
+        const gredGData = [
+            "2[A+] 4[A] 2[A-] 1[B] 1[D] <span class='badge bg-danger'>1[G]</span>",
+            "2[A+] 3[A] 2[A-] 1[B+] 1[C] 1[D] <span class='badge bg-danger'>1[G]</span>",
+            "2[A+] 2[A] 4[A-] 1[B+] 1[B] <span class='badge bg-danger'>1[G]</span>",
+            "1[A+] 5[A] 1[A-] 1[B+] 2[B] <span class='badge bg-danger'>1[G]</span>",
+            "1[A+] 2[A] 3[A-] 1[B] 1[C+] 1[C] 1[D] <span class='badge bg-danger'>1[G]</span>",
+            "1[A+] 2[A] 2[A-] 1[B+] 1[B] 1[C+] 2[C] <span class='badge bg-danger'>1[G]</span>",
+            "3[A] 2[A-] 3[B+] 1[C+] 1[D] <span class='badge bg-danger'>1[G]</span>",
+            "3[A] 2[A-] 2[B+] 1[B] 1[C] 1[D] <span class='badge bg-danger'>1[G]</span>",
+            "3[A] 1[A-] 3[B+] 1[C+] 1[C] 1[E] <span class='badge bg-danger'>1[G]</span>",
+            "2[A] 6[A-] 2[B+] <span class='badge bg-danger'>1[G]</span>",
+            "2[A] 3[A-] 2[B+] 1[B] 2[C+] <span class='badge bg-danger'>1[G]</span>",
+            "2[A] 2[A-] 2[B+] 1[B] 2[D] 1[E] <span class='badge bg-danger'>1[G]</span>",
+            "2[A] 1[A-] 4[B+] 2[B] 1[C] <span class='badge bg-danger'>1[G]</span>",
+            "1[A] 2[A-] 2[B+] 1[B] 1[C+] 2[D] 1[E] <span class='badge bg-danger'>1[G]</span>",
+            "1[A] 1[A-] 4[B+] 1[B] 3[D] <span class='badge bg-danger'>1[G]</span>",
+            "1[A] 1[A-] 2[B+] 2[B] 1[C+] 3[D] <span class='badge bg-danger'>1[G]</span>",
+            "3[A-] 2[B+] 2[B] 2[C] 1[E] <span class='badge bg-danger'>1[G]</span>",
+            "2[A-] 3[B+] 2[B] 3[D] <span class='badge bg-danger'>1[G]</span>",
+            "1[A-] 1[B] 1[C+] 2[C] 3[D] 2[E] <span class='badge bg-danger'>1[G]</span>",
+            "1[B] 2[C] 4[D] 2[E] <span class='badge bg-danger'>1[G]</span>"
+        ];
+
+        // Only showing a subset for demo purposes to keep UI clean, real app maps all 28.
+        const nearMissGagalData = [
+            "3[A+] 4[A] 2[B] 1[C] <span class='badge badge-orange'>1[E]</span>",
+            "3[A+] 3[A] 2[B+] 1[C] 1[D] <span class='badge badge-orange'>1[E]</span>",
+            "3[A+] 2[A] 1[A-] 1[B+] 1[B] 2[C+] <span class='badge badge-orange'>1[E]</span>",
+            "1[A] 1[A-] 1[B+] 2[B] 2[C+] 1[D] <span class='badge badge-orange'>2[E]</span>",
+            "4[A-] 1[B+] 1[B] 1[C+] 1[C] 1[D] <span class='badge badge-orange'>2[E]</span>",
+            "1[B] 2[C] 4[D] <span class='badge badge-orange'>2[E]</span> 1[G]",
+            "<i class='text-muted small'>...dan 22 calon lain.</i>"
+        ];
+
+        // 1. Inisialisasi Chart.js
+        const ctx = document.getElementById('aDistributionChart').getContext('2d');
+        const labels = dataTaburanA.map(d => d.label);
+        const dataValues = dataTaburanA.map(d => d.count);
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Bilangan Calon',
+                    data: dataValues,
+                    backgroundColor: 'rgba(67, 56, 202, 0.8)', // Indigo color
+                    borderColor: 'rgba(67, 56, 202, 1)',
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    hoverBackgroundColor: 'rgba(5, 150, 105, 0.8)' // Emerald hover
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [4, 4], color: '#e2e8f0' }
+                    },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 2. Populate Table Data
+        const tbody = document.getElementById('aDistributionTableBody');
+        dataTaburanA.forEach(item => {
+            const percentage = ((item.count / totalCalon) * 100).toFixed(1);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="fw-semibold">${item.label}</td>
+                <td>${item.count}</td>
+                <td><span class="badge bg-light text-dark border">${percentage}%</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        // 3. Populate Near Miss Cemerlang
+        const nearMissList = document.getElementById('nearMissCemerlangList');
+        nearMissCemerlangData.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.innerHTML = `
+                <span class="font-monospace small">${item.result}</span>
+                <span class="badge bg-success badge-custom">${item.note}</span>
+            `;
+            nearMissList.appendChild(li);
+        });
+
+        // 4. Populate Gred G & E Lists
+        const createListItems = (dataArray, elementId) => {
+            const listElement = document.getElementById(elementId);
+            dataArray.forEach(text => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.innerHTML = `
+                    <span class="font-monospace small">${text}</span>
+                    <i class="fa-solid fa-chevron-right text-muted opacity-50 small"></i>
+                `;
+                listElement.appendChild(li);
+            });
+        };
+
+        createListItems(gredGData, 'gredGList');
+        createListItems(nearMissGagalData, 'nearMissGagalList');
+
+    </script>
+</body>
+</html>
